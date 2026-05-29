@@ -845,7 +845,6 @@ class PlayerService : InvincibleService(), Player.Listener, PlaybackStatsListene
         val audioSink = DefaultAudioSink.Builder()
             .setEnableFloatOutput(false)
             .setEnableAudioTrackPlaybackParams(false)
-            .setOffloadMode(DefaultAudioSink.OFFLOAD_MODE_DISABLED)
             .setAudioProcessorChain(
                 DefaultAudioProcessorChain(
                     emptyArray(),
@@ -860,6 +859,7 @@ class PlayerService : InvincibleService(), Player.Listener, PlaybackStatsListene
                 MediaCodecAudioRenderer(
                     this,
                     MediaCodecSelector.DEFAULT,
+                    false,
                     handler,
                     audioListener,
                     audioSink
